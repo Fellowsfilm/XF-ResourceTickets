@@ -1,0 +1,4 @@
+Update [B]{update_title}[/B] submitted for [B]{resource_title}[/B] and is awaiting approval.
+
+Resource: {resource_link}
+Update: {update_link}

@@ -9,7 +9,38 @@
   <phrase title="option_group.versobitResourceTickets" version_id="10000011" version_string="1.0.0a1"><![CDATA[[VersoBit] Resource Tickets]]></phrase>
   <phrase title="option_group_description.versobitResourceTickets" version_id="10000011" version_string="1.0.0a1"><![CDATA[]]></phrase>
   <phrase title="vb_resourcetickets_ticket_category_not_found" version_id="10000015" version_string="1.0.0a5" global_cache="1"><![CDATA[An invalid ticket category was entered]]></phrase>
+  <phrase title="vb_resourcetickets_ticket_category_unusable" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[The configured ticket category cannot be used for new tickets: {reason}]]></phrase>
   <phrase title="vb_resourcetickets_ticket_prefix_not_found" version_id="10000015" version_string="1.0.0a5" global_cache="1"><![CDATA[An invalid ticket prefix was entered]]></phrase>
+  <phrase title="vb_resourcetickets_ticket_prefix_not_usable_in_category" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[The selected ticket prefix is not usable in the configured ticket category.]]></phrase>
+  <phrase title="vb_resourcetickets_runtime_config_error" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Resource Tickets configuration error while handling {context}: {reason}]]></phrase>
+  <phrase title="vb_resourcetickets_new_resource_ticket_title" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Resource submitted: {resource_title}]]></phrase>
+  <phrase title="vb_resourcetickets_new_resource_ticket_body" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[{resource_author} submitted [B]{resource_title}[/B] and it is awaiting approval.
+
+Resource: {resource_link}]]></phrase>
+  <phrase title="vb_resourcetickets_approved_resource_ticket_title" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Resource approved: {resource_title}]]></phrase>
+  <phrase title="vb_resourcetickets_resource_approved_reply" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Your submission [B]{resource_title}[/B] has been approved and is now available publicly for users to download. Thanks for sharing your work with the community.
+
+Resource: {resource_link}]]></phrase>
+  <phrase title="vb_resourcetickets_new_resource_update_ticket_title" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Resource update submitted: {update_title}]]></phrase>
+  <phrase title="vb_resourcetickets_resource_update_submitted_reply" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Update [B]{update_title}[/B] submitted for [B]{resource_title}[/B] and is awaiting approval.
+
+Resource: {resource_link}
+Update: {update_link}]]></phrase>
+  <phrase title="vb_resourcetickets_approved_resource_update_ticket_title" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Resource update approved: {update_title}]]></phrase>
+  <phrase title="vb_resourcetickets_resource_update_approved_reply" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Your update [B]{update_title}[/B] for [B]{resource_title}[/B] has been approved and is now available publicly for users to download. Thanks for sharing your work with the community.
+
+Resource: {resource_link}
+Update: {update_link}]]></phrase>
+  <phrase title="vb_resourcetickets_reassigned_resource_ticket_title" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Resource reassigned: {resource_title}]]></phrase>
+  <phrase title="vb_resourcetickets_resource_reassigned_note" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[[B]{resource_title}[/B]'s author changed from {old_author} to {new_author}.
+
+Resource: {resource_link}]]></phrase>
+  <phrase title="vb_resourcetickets_merge_resource_explain" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Multiple selected tickets are linked to resources. Choose which resource should remain attached to the merged ticket.]]></phrase>
+  <phrase title="vb_resourcetickets_merge_resource_invalid" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[The selected resource is not linked to one of the tickets being merged.]]></phrase>
+  <phrase title="vb_resourcetickets_merge_resource_label" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Resource association]]></phrase>
+  <phrase title="vb_resourcetickets_merge_resource_none" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Do not link a resource after merge]]></phrase>
+  <phrase title="vb_resourcetickets_merge_resource_required" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Please choose which resource should remain linked to the merged ticket.]]></phrase>
+  <phrase title="vb_resourcetickets_merge_resource_select" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Choose a resource...]]></phrase>
   <phrase title="vb_resourcetickets_view_resource_ticket" version_id="10000013" version_string="1.0.0a3" global_cache="1"><![CDATA[View Ticket]]></phrase>
   <phrase title="vb_resourcetickets_view_ticket_resource" version_id="10000013" version_string="1.0.0a3" global_cache="1"><![CDATA[View Resource]]></phrase>
 </phrases>

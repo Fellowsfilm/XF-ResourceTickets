@@ -24,12 +24,20 @@ class TicketsCategoryId extends AbstractOption
             return true;
         }
 
-        /** @var \NF\Tickets\Entity\Category $category */
-        $category = \XF::finder('NF\Tickets:Category')->whereId($value)->fetchOne();
+        /** @var \VersoBit\ResourceTickets\Repository\ResourceTicket $resourceTicketRepo */
+        $resourceTicketRepo = \XF::repository('VersoBit\ResourceTickets:ResourceTicket');
+        $category = $resourceTicketRepo->getTicketCategory((int) $value);
 
         if (!$category)
         {
             $option->error(\XF::phrase('vb_resourcetickets_ticket_category_not_found'), $option->option_id);
+
+            return false;
+        }
+
+        if (!$resourceTicketRepo->isTicketCategoryUsable($category, $reason))
+        {
+            $option->error(\XF::phrase('vb_resourcetickets_ticket_category_unusable', ['reason' => $reason]), $option->option_id);
 
             return false;
         }

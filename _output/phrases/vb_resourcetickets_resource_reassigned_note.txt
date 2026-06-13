@@ -1,0 +1,3 @@
+[B]{resource_title}[/B]'s author changed from {old_author} to {new_author}.
+
+Resource: {resource_link}

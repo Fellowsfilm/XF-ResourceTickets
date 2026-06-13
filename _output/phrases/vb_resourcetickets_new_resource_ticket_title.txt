@@ -1,0 +1,1 @@
+Resource submitted: {resource_title}

@@ -2,15 +2,15 @@
     "legacy_addon_id": "",
     "title": "[VersoBit] Resource Tickets",
     "description": "Automatically creates & replies to tickets based on resource actions.",
-    "version_id": 10000018,
-    "version_string": "1.0.0a8",
+    "version_id": 10000170,
+    "version_string": "1.0.1",
     "dev": "VersoBit",
     "dev_url": "https://github.com/VersoBit",
     "faq_url": "",
     "support_url": "",
     "extra_urls": {
-        "GitHub Repo": "https://github.com/VersoBit/XF-ResourceTickets",
-        "Report An Issue": "https://github.com/VersoBit/XF-ResourceTickets/issues"
+        "GitHub Repo": "https://github.com/Fellowsfilm/XF-ResourceTickets",
+        "Report An Issue": "https://github.com/Fellowsfilm/XF-ResourceTickets/issues"
     },
     "require": {
         "XF": [

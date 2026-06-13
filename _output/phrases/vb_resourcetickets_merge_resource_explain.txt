@@ -1,0 +1,1 @@
+Multiple selected tickets are linked to resources. Choose which resource should remain attached to the merged ticket.

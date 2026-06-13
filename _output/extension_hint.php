@@ -8,9 +8,15 @@ namespace VersoBit\ResourceTickets\NF\Tickets\Repository
 	class XFCP_Category extends \NF\Tickets\Repository\Category {}
 }
 
+namespace VersoBit\ResourceTickets\NF\Tickets\InlineMod\Ticket
+{
+	class XFCP_Merge extends \NF\Tickets\InlineMod\Ticket\Merge {}
+}
+
 namespace VersoBit\ResourceTickets\NF\Tickets\Service\Ticket
 {
 	class XFCP_Deleter extends \NF\Tickets\Service\Ticket\Deleter {}
+	class XFCP_Merger extends \NF\Tickets\Service\Ticket\Merger {}
 }
 
 namespace VersoBit\ResourceTickets\XFRM\Service\ResourceItem

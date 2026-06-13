@@ -1,0 +1,1 @@
+The selected ticket prefix is not usable in the configured ticket category.

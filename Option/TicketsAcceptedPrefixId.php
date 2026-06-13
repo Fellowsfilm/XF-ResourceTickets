@@ -8,11 +8,9 @@ class TicketsAcceptedPrefixId extends AbstractOption
 {
     public static function renderOption(\XF\Entity\Option $option, array $htmlParams)
     {
-        // TODO: only fetch prefixes available in selected ticket category (would require options save if category is changed at same time)
-        /** @var \NF\Tickets\Repository\TicketPrefix $prefixRepo */
-        $prefixRepo = \XF::repository('NF\Tickets:TicketPrefix');
-        $prefixes = $prefixRepo->findPrefixesForList()->fetch();
-        $prefixes = $prefixes->pluckNamed('title', 'prefix_id');
+        /** @var \VersoBit\ResourceTickets\Repository\ResourceTicket $resourceTicketRepo */
+        $resourceTicketRepo = \XF::repository('VersoBit\ResourceTickets:ResourceTicket');
+        $prefixes = $resourceTicketRepo->getPrefixTitlePairs((int) \XF::options()->versobitResourceTicketsCategoryId);
 
         return self::getSelectRow($option, $htmlParams, $prefixes);
     }
@@ -26,12 +24,21 @@ class TicketsAcceptedPrefixId extends AbstractOption
             return true;
         }
 
-        /** @var \NF\Tickets\Entity\TicketPrefix $category */
-        $prefix = \XF::finder('NF\Tickets:TicketPrefix')->whereId($value)->fetchOne();
+        /** @var \VersoBit\ResourceTickets\Repository\ResourceTicket $resourceTicketRepo */
+        $resourceTicketRepo = \XF::repository('VersoBit\ResourceTickets:ResourceTicket');
+        $prefix = $resourceTicketRepo->getTicketPrefix((int) $value);
 
         if (!$prefix)
         {
             $option->error(\XF::phrase('vb_resourcetickets_ticket_prefix_not_found'), $option->option_id);
+
+            return false;
+        }
+
+        $category = $resourceTicketRepo->getConfiguredCategory();
+        if ($category && !$resourceTicketRepo->isPrefixUsableInCategory($prefix, $category))
+        {
+            $option->error(\XF::phrase('vb_resourcetickets_ticket_prefix_not_usable_in_category'), $option->option_id);
 
             return false;
         }

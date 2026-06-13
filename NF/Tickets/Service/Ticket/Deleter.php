@@ -6,9 +6,12 @@ class Deleter extends XFCP_Deleter
 {
     public function delete($type, $reason = '')
     {
-        $result = parent::delete($type, $reason = '');
+        $result = parent::delete($type, $reason);
 
-        $this->disassociateAssociatedResource();
+        if ($result)
+        {
+            $this->disassociateAssociatedResource();
+        }
 
         return $result;
     }
@@ -20,7 +23,8 @@ class Deleter extends XFCP_Deleter
         // Fetch resource and change `ticket_id` to null (0)
         $resource = $ticket->Resource;
 
-        if($resource){
+        if ($resource && (int) $resource->ticket_id === (int) $ticket->ticket_id)
+        {
             $resource->fastUpdate('ticket_id', 0);
         }
     }

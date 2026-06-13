@@ -1,0 +1,9 @@
+{
+    "template": "nf_tickets_inline_mod_ticket_merge",
+    "description": "Adds a resource association choice to ticket merge confirmation",
+    "execution_order": 10,
+    "enabled": true,
+    "action": "str_replace",
+    "find": "\t\t\t</xf:selectrow>\n\t\t</div>",
+    "replace": "\t\t\t</xf:selectrow>\n\t\t\t<xf:if is=\"$resourceTicketMergeRequired\">\n\t\t\t\t<xf:selectrow name=\"resource_ticket_merge_choice\" value=\"\"\n\t\t\t\t\tlabel=\"{{ phrase('vb_resourcetickets_merge_resource_label') }}\"\n\t\t\t\t\texplain=\"{{ phrase('vb_resourcetickets_merge_resource_explain') }}\">\n\t\t\t\t\t<xf:option value=\"\">{{ phrase('vb_resourcetickets_merge_resource_select') }}</xf:option>\n\t\t\t\t\t<xf:foreach loop=\"$resourceTicketMergeChoices\" value=\"$choice\">\n\t\t\t\t\t\t<xf:option value=\"resource:{$choice.resource_id}\">{$choice.resource_title} (Ticket #{$choice.ticket_id}: {$choice.ticket_title})</xf:option>\n\t\t\t\t\t</xf:foreach>\n\t\t\t\t\t<xf:option value=\"none\">{{ phrase('vb_resourcetickets_merge_resource_none') }}</xf:option>\n\t\t\t\t</xf:selectrow>\n\t\t\t</xf:if>\n\t\t</div>"
+}

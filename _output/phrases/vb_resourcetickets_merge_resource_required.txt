@@ -1,0 +1,1 @@
+Please choose which resource should remain linked to the merged ticket.

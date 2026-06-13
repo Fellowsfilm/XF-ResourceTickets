@@ -1,0 +1,3 @@
+Your submission [B]{resource_title}[/B] has been approved and is now available publicly for users to download. Thanks for sharing your work with the community.
+
+Resource: {resource_link}

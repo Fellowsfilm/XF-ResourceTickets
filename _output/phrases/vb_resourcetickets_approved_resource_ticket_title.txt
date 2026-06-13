@@ -1,0 +1,1 @@
+Resource approved: {resource_title}

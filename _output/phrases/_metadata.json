@@ -47,17 +47,131 @@
         "version_string": "1.0.0a1",
         "hash": "d41d8cd98f00b204e9800998ecf8427e"
     },
+    "vb_resourcetickets_approved_resource_ticket_title.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "bc4516dfe7d76e948601a2e3698f4919"
+    },
+    "vb_resourcetickets_approved_resource_update_ticket_title.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "2bdf3373d60d26a4c6a71165ed3baf07"
+    },
+    "vb_resourcetickets_merge_resource_explain.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "5e45de21c6a3f5916eb899134a511f01"
+    },
+    "vb_resourcetickets_merge_resource_invalid.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "acdf1a4663ce62f0310f7723de53d8e2"
+    },
+    "vb_resourcetickets_merge_resource_label.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "b5a6f9e55e1575caa1c19f7d3a4963cb"
+    },
+    "vb_resourcetickets_merge_resource_none.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "ec1e1841d233a332fc45b831c55f8d46"
+    },
+    "vb_resourcetickets_merge_resource_required.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "4d120d3200e0c38487e9bc2e3a258ae6"
+    },
+    "vb_resourcetickets_merge_resource_select.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "68bba36bdfc1fd17bf087f0600f34438"
+    },
+    "vb_resourcetickets_new_resource_ticket_body.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "54506d6a58f3022043fc1acd9dd16a29"
+    },
+    "vb_resourcetickets_new_resource_ticket_title.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "de95765fe152e76827662ae48c580cf9"
+    },
+    "vb_resourcetickets_new_resource_update_ticket_title.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "798730fe7c9b82e23d9eb6e98151e787"
+    },
+    "vb_resourcetickets_reassigned_resource_ticket_title.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "fe10e2a54098e36505f69e127c0925aa"
+    },
+    "vb_resourcetickets_resource_approved_reply.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "5187e3d88f6875e75ea221635f3f999a"
+    },
+    "vb_resourcetickets_resource_reassigned_note.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "66702eaa855220fa197a21fc9d4e5c75"
+    },
+    "vb_resourcetickets_resource_update_approved_reply.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "1e1b7ebafc27558b05e7f81902c20fc5"
+    },
+    "vb_resourcetickets_resource_update_submitted_reply.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "69613277ec94e678d6597786584c5da4"
+    },
+    "vb_resourcetickets_runtime_config_error.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "f50c41bec4d4457e835609993a30d8ca"
+    },
     "vb_resourcetickets_ticket_category_not_found.txt": {
         "global_cache": true,
         "version_id": 10000015,
         "version_string": "1.0.0a5",
         "hash": "dc2a05186c0a36d26aa77223371d6a3a"
     },
+    "vb_resourcetickets_ticket_category_unusable.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "511015cde292b3d2c55085b584699f04"
+    },
     "vb_resourcetickets_ticket_prefix_not_found.txt": {
         "global_cache": true,
         "version_id": 10000015,
         "version_string": "1.0.0a5",
         "hash": "5e03278d0a149ec41d0826f1b5934889"
+    },
+    "vb_resourcetickets_ticket_prefix_not_usable_in_category.txt": {
+        "global_cache": true,
+        "version_id": 10000170,
+        "version_string": "1.0.1",
+        "hash": "bb2d8ece79af57647d7c9af5175d9377"
     },
     "vb_resourcetickets_view_resource_ticket.txt": {
         "global_cache": true,

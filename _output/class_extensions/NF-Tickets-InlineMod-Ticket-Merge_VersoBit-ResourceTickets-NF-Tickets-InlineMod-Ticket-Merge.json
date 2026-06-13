@@ -1,0 +1,6 @@
+{
+    "from_class": "NF\\Tickets\\InlineMod\\Ticket\\Merge",
+    "to_class": "VersoBit\\ResourceTickets\\NF\\Tickets\\InlineMod\\Ticket\\Merge",
+    "execute_order": 10,
+    "active": true
+}

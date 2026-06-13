@@ -1,0 +1,1 @@
+Resource reassigned: {resource_title}

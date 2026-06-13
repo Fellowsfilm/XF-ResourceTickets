@@ -1,0 +1,3 @@
+{resource_author} submitted [B]{resource_title}[/B] and it is awaiting approval.
+
+Resource: {resource_link}

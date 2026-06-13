@@ -26,4 +26,21 @@ $0]]></replace>
 			</xf:if>
 $0]]></replace>
   </modification>
+  <modification type="public" template="nf_tickets_inline_mod_ticket_merge" modification_key="versobit_resourcetickets_merge_resource_choice" description="Adds a resource association choice to ticket merge confirmation" execution_order="10" enabled="1" action="str_replace">
+    <find><![CDATA[			</xf:selectrow>
+		</div>]]></find>
+    <replace><![CDATA[			</xf:selectrow>
+			<xf:if is="$resourceTicketMergeRequired">
+				<xf:selectrow name="resource_ticket_merge_choice" value=""
+					label="{{ phrase('vb_resourcetickets_merge_resource_label') }}"
+					explain="{{ phrase('vb_resourcetickets_merge_resource_explain') }}">
+					<xf:option value="">{{ phrase('vb_resourcetickets_merge_resource_select') }}</xf:option>
+					<xf:foreach loop="$resourceTicketMergeChoices" value="$choice">
+						<xf:option value="resource:{$choice.resource_id}">{$choice.resource_title} (Ticket #{$choice.ticket_id}: {$choice.ticket_title})</xf:option>
+					</xf:foreach>
+					<xf:option value="none">{{ phrase('vb_resourcetickets_merge_resource_none') }}</xf:option>
+				</xf:selectrow>
+			</xf:if>
+		</div>]]></replace>
+  </modification>
 </template_modifications>

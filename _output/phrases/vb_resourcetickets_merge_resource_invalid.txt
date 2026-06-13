@@ -1,0 +1,1 @@
+The selected resource is not linked to one of the tickets being merged.

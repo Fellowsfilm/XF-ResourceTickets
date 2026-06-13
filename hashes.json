@@ -10,8 +10,8 @@
     "src/addons/VersoBit/ResourceTickets/Option/TicketsAwaitingApprovalPrefixId.php": "35a65f29d8eb3bbd2a675cf837ebb111f141a9f67714ded29dd3fc354e0d9999",
     "src/addons/VersoBit/ResourceTickets/Option/TicketsCategoryId.php": "9a61226bb7b040bb9a4139923404175190489a8f3b53f90c9c63ea23d65a2375",
     "src/addons/VersoBit/ResourceTickets/README.md": "ca1eee1826ef52ba8378dac3fe07bd7d95a3a22c0c03dd1dc3a85e0f29f670e2",
-    "src/addons/VersoBit/ResourceTickets/Repository/ResourceTicket.php": "229f9a4a236dadd45a601706c88f36cd57bb0ecc473fac324e26ce378a0c30f1",
-    "src/addons/VersoBit/ResourceTickets/Service/ResourceTicket/Manager.php": "88f5626eec3ad7caf9759e0b5bf2f7fadf92a81fba873187678dd014b8adab09",
+    "src/addons/VersoBit/ResourceTickets/Repository/ResourceTicket.php": "79350d47189fb64d37fe9c5c471aee55f119b00f027b43bdfdb201ce0b5c5d76",
+    "src/addons/VersoBit/ResourceTickets/Service/ResourceTicket/Manager.php": "23365755c516bf239dcaacd5bafe9660de23b53474da4eb3398ba3b4abe5e5fa",
     "src/addons/VersoBit/ResourceTickets/Setup.php": "151c0c32641e5a91aa868032553a096fe1cb4e5dff2f3429de63ee736ba2796e",
     "src/addons/VersoBit/ResourceTickets/XFRM/Service/ResourceItem/Approve.php": "8fe51f5e7ba159dceae1a4d08ee75b46610e63a469e86b474b412f0dd10993fe",
     "src/addons/VersoBit/ResourceTickets/XFRM/Service/ResourceItem/Create.php": "8de281ca8195e381e9b3c019724154174774041d05d62e02d6133d69a858b7c3",
@@ -46,5 +46,5 @@
     "src/addons/VersoBit/ResourceTickets/_data/templates.xml": "95d4b078b90e74e773cef6695ef94c742e74b8d62e6798738f11f0215a58faee",
     "src/addons/VersoBit/ResourceTickets/_data/widget_definitions.xml": "37e46965256430f24004c2e7f08ba08f9b0d1cbcc4d70e84b3f4e3ffb713e64b",
     "src/addons/VersoBit/ResourceTickets/_data/widget_positions.xml": "a29cee66134f6bc5d75ed9df1eef21096c24401915c5b5c774389c3d7bb2d5b3",
-    "src/addons/VersoBit/ResourceTickets/addon.json": "6f24d82b14d78f5b0926425841f20ac9bc1da5476a33c8b33e7c008c65e1f434"
+    "src/addons/VersoBit/ResourceTickets/addon.json": "33affa7fab53caa205a793ba524e9508ac5e04044b90cf75bf2ed930e0d4189d"
 }

@@ -24,14 +24,15 @@ class Manager extends AbstractService
         {
             $ticketCreateService = $this->app->service('NF\Tickets:Ticket\Creator', $config['category']);
             $this->prepareAutomatedService($ticketCreateService);
+            $ticketCreateService->createForMember($resource->User);
             $ticketCreateService->setContent(
-                (string) \XF::phrase('vb_resourcetickets_new_resource_ticket_title', [
-                    'resource_title' => $resource->title
+                $this->repo()->phraseText('vb_resourcetickets_new_resource_ticket_title', [
+                    'resource_title' => $this->repo()->textForDisplay((string) $resource->title)
                 ]),
-                (string) \XF::phrase('vb_resourcetickets_new_resource_ticket_body', [
+                $this->repo()->phraseText('vb_resourcetickets_new_resource_ticket_body', [
                     'resource_title' => $this->repo()->plainBbCode((string) $resource->title),
                     'resource_author' => $this->repo()->userBbCode($resource->User),
-                    'resource_link' => $this->repo()->resourceLink($resource)
+                    'resource_link' => $this->repo()->resourceBbCodeLink($resource)
                 ]),
                 false
             );
@@ -39,6 +40,7 @@ class Manager extends AbstractService
             $ticketCreateService->save();
 
             $ticket = $ticketCreateService->getTicket();
+            $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
             $this->watchTicketForUser($ticket, $resource->User);
 
             if ($sendNotifications)
@@ -76,10 +78,10 @@ class Manager extends AbstractService
         {
             $ticketReplyService = $this->app->service('NF\Tickets:Ticket\Replier', $resource->Ticket);
             $this->prepareAutomatedService($ticketReplyService);
-            $ticketReplyService->setMessage((string) \XF::phrase('vb_resourcetickets_resource_approved_reply', [
+            $ticketReplyService->setMessage($this->repo()->phraseText('vb_resourcetickets_resource_approved_reply', [
                 'resource_title' => $this->repo()->plainBbCode((string) $resource->title),
                 'resource_author' => $this->repo()->userBbCode($resource->User),
-                'resource_link' => $this->repo()->resourceLink($resource)
+                'resource_link' => $this->repo()->resourceBbCodeLink($resource)
             ]), false);
             $ticketReplyService->getTicket()->status_id = (int) \XF::options()->nftResolvedStatus;
             $ticketReplyService->getTicket()->prefix_id = (int) \XF::options()->versobitResourceTicketsAcceptedPrefixId;
@@ -116,13 +118,13 @@ class Manager extends AbstractService
             $this->prepareAutomatedService($ticketCreateService);
             $ticketCreateService->createForMember($resource->User);
             $ticketCreateService->setContent(
-                (string) \XF::phrase('vb_resourcetickets_approved_resource_ticket_title', [
-                    'resource_title' => $resource->title
+                $this->repo()->phraseText('vb_resourcetickets_approved_resource_ticket_title', [
+                    'resource_title' => $this->repo()->textForDisplay((string) $resource->title)
                 ]),
-                (string) \XF::phrase('vb_resourcetickets_resource_approved_reply', [
+                $this->repo()->phraseText('vb_resourcetickets_resource_approved_reply', [
                     'resource_title' => $this->repo()->plainBbCode((string) $resource->title),
                     'resource_author' => $this->repo()->userBbCode($resource->User),
-                    'resource_link' => $this->repo()->resourceLink($resource)
+                    'resource_link' => $this->repo()->resourceBbCodeLink($resource)
                 ]),
                 false
             );
@@ -131,6 +133,7 @@ class Manager extends AbstractService
             $ticketCreateService->save();
 
             $ticket = $ticketCreateService->getTicket();
+            $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
             $this->watchTicketForUser($ticket, $resource->User);
 
             if ($sendNotifications)
@@ -166,12 +169,12 @@ class Manager extends AbstractService
         {
             $ticketReplyService = $this->app->service('NF\Tickets:Ticket\Replier', $update->Resource->Ticket);
             $this->prepareAutomatedService($ticketReplyService);
-            $ticketReplyService->setMessage((string) \XF::phrase('vb_resourcetickets_resource_update_submitted_reply', [
+            $ticketReplyService->setMessage($this->repo()->phraseText('vb_resourcetickets_resource_update_submitted_reply', [
                 'resource_title' => $this->repo()->plainBbCode((string) $update->Resource->title),
                 'resource_author' => $this->repo()->userBbCode($update->Resource->User),
-                'resource_link' => $this->repo()->resourceLink($update->Resource),
+                'resource_link' => $this->repo()->resourceBbCodeLink($update->Resource),
                 'update_title' => $this->repo()->plainBbCode((string) $update->title),
-                'update_link' => $this->repo()->resourceUpdateLink($update)
+                'update_link' => $this->repo()->resourceUpdateBbCodeLink($update)
             ]), false);
             $ticketReplyService->getTicket()->status_id = (int) \XF::options()->nfTicketsDefaultStatus;
             $ticketReplyService->getTicket()->prefix_id = (int) \XF::options()->versobitResourceTicketsAwaitingApprovalPrefixId;
@@ -204,17 +207,18 @@ class Manager extends AbstractService
         {
             $ticketCreateService = $this->app->service('NF\Tickets:Ticket\Creator', $config['category']);
             $this->prepareAutomatedService($ticketCreateService);
+            $ticketCreateService->createForMember($resource->User);
             $ticketCreateService->setContent(
-                (string) \XF::phrase('vb_resourcetickets_new_resource_update_ticket_title', [
-                    'resource_title' => $resource->title,
-                    'update_title' => $update->title
+                $this->repo()->phraseText('vb_resourcetickets_new_resource_update_ticket_title', [
+                    'resource_title' => $this->repo()->textForDisplay((string) $resource->title),
+                    'update_title' => $this->repo()->textForDisplay((string) $update->title)
                 ]),
-                (string) \XF::phrase('vb_resourcetickets_resource_update_submitted_reply', [
+                $this->repo()->phraseText('vb_resourcetickets_resource_update_submitted_reply', [
                     'resource_title' => $this->repo()->plainBbCode((string) $resource->title),
                     'resource_author' => $this->repo()->userBbCode($resource->User),
-                    'resource_link' => $this->repo()->resourceLink($resource),
+                    'resource_link' => $this->repo()->resourceBbCodeLink($resource),
                     'update_title' => $this->repo()->plainBbCode((string) $update->title),
-                    'update_link' => $this->repo()->resourceUpdateLink($update)
+                    'update_link' => $this->repo()->resourceUpdateBbCodeLink($update)
                 ]),
                 false
             );
@@ -222,6 +226,7 @@ class Manager extends AbstractService
             $ticketCreateService->save();
 
             $ticket = $ticketCreateService->getTicket();
+            $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
             $this->watchTicketForUser($ticket, $resource->User);
 
             if ($sendNotifications)
@@ -259,12 +264,12 @@ class Manager extends AbstractService
         {
             $ticketReplyService = $this->app->service('NF\Tickets:Ticket\Replier', $update->Resource->Ticket);
             $this->prepareAutomatedService($ticketReplyService);
-            $ticketReplyService->setMessage((string) \XF::phrase('vb_resourcetickets_resource_update_approved_reply', [
+            $ticketReplyService->setMessage($this->repo()->phraseText('vb_resourcetickets_resource_update_approved_reply', [
                 'resource_title' => $this->repo()->plainBbCode((string) $update->Resource->title),
                 'resource_author' => $this->repo()->userBbCode($update->Resource->User),
-                'resource_link' => $this->repo()->resourceLink($update->Resource),
+                'resource_link' => $this->repo()->resourceBbCodeLink($update->Resource),
                 'update_title' => $this->repo()->plainBbCode((string) $update->title),
-                'update_link' => $this->repo()->resourceUpdateLink($update)
+                'update_link' => $this->repo()->resourceUpdateBbCodeLink($update)
             ]), false);
             $ticketReplyService->getTicket()->status_id = (int) \XF::options()->nftResolvedStatus;
             $ticketReplyService->getTicket()->prefix_id = (int) \XF::options()->versobitResourceTicketsAcceptedPrefixId;
@@ -306,16 +311,16 @@ class Manager extends AbstractService
             $this->prepareAutomatedService($ticketCreateService);
             $ticketCreateService->createForMember($update->Resource->User);
             $ticketCreateService->setContent(
-                (string) \XF::phrase('vb_resourcetickets_approved_resource_update_ticket_title', [
-                    'resource_title' => $update->Resource->title,
-                    'update_title' => $update->title
+                $this->repo()->phraseText('vb_resourcetickets_approved_resource_update_ticket_title', [
+                    'resource_title' => $this->repo()->textForDisplay((string) $update->Resource->title),
+                    'update_title' => $this->repo()->textForDisplay((string) $update->title)
                 ]),
-                (string) \XF::phrase('vb_resourcetickets_resource_update_approved_reply', [
+                $this->repo()->phraseText('vb_resourcetickets_resource_update_approved_reply', [
                     'resource_title' => $this->repo()->plainBbCode((string) $update->Resource->title),
                     'resource_author' => $this->repo()->userBbCode($update->Resource->User),
-                    'resource_link' => $this->repo()->resourceLink($update->Resource),
+                    'resource_link' => $this->repo()->resourceBbCodeLink($update->Resource),
                     'update_title' => $this->repo()->plainBbCode((string) $update->title),
-                    'update_link' => $this->repo()->resourceUpdateLink($update)
+                    'update_link' => $this->repo()->resourceUpdateBbCodeLink($update)
                 ]),
                 false
             );
@@ -324,6 +329,7 @@ class Manager extends AbstractService
             $ticketCreateService->save();
 
             $ticket = $ticketCreateService->getTicket();
+            $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
             $this->watchTicketForUser($ticket, $update->Resource->User);
 
             if ($sendNotifications)
@@ -356,13 +362,13 @@ class Manager extends AbstractService
             $this->prepareAutomatedService($ticketCreateService);
             $ticketCreateService->createForMember($newUser);
             $ticketCreateService->setContent(
-                (string) \XF::phrase('vb_resourcetickets_reassigned_resource_ticket_title', [
-                    'resource_title' => $resource->title
+                $this->repo()->phraseText('vb_resourcetickets_reassigned_resource_ticket_title', [
+                    'resource_title' => $this->repo()->textForDisplay((string) $resource->title)
                 ]),
-                (string) \XF::phrase('vb_resourcetickets_resource_reassigned_note', [
+                $this->repo()->phraseText('vb_resourcetickets_resource_reassigned_note', [
                     'resource_title' => $this->repo()->plainBbCode((string) $resource->title),
                     'resource_author' => $this->repo()->userBbCode($newUser),
-                    'resource_link' => $this->repo()->resourceLink($resource),
+                    'resource_link' => $this->repo()->resourceBbCodeLink($resource),
                     'old_author' => $this->repo()->userBbCode($oldTicket->User),
                     'new_author' => $this->repo()->userBbCode($newUser)
                 ]),
@@ -373,6 +379,7 @@ class Manager extends AbstractService
             $ticketCreateService->save();
 
             $ticket = $ticketCreateService->getTicket();
+            $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
             $this->watchTicketForUser($ticket, $newUser);
 
             if ($sendNotifications)
@@ -406,10 +413,10 @@ class Manager extends AbstractService
         {
             $ticketReplyService = $this->app->service('NF\Tickets:Ticket\Replier', $oldTicket);
             $this->prepareAutomatedService($ticketReplyService);
-            $ticketReplyService->setMessage((string) \XF::phrase('vb_resourcetickets_resource_reassigned_note', [
+            $ticketReplyService->setMessage($this->repo()->phraseText('vb_resourcetickets_resource_reassigned_note', [
                 'resource_title' => $this->repo()->plainBbCode((string) $resource->title),
                 'resource_author' => $this->repo()->userBbCode($newUser),
-                'resource_link' => $this->repo()->resourceLink($resource),
+                'resource_link' => $this->repo()->resourceBbCodeLink($resource),
                 'old_author' => $this->repo()->userBbCode($oldTicket->User),
                 'new_author' => $this->repo()->userBbCode($newUser)
             ]), false);
@@ -464,6 +471,39 @@ class Manager extends AbstractService
         {
             \XF::logError('[VersoBit ResourceTickets] Failed to watch ticket ' . $ticket->ticket_id . ' for user ' . $user->user_id . ': ' . $e->getMessage(), false);
         }
+    }
+
+    protected function normalizeCreatedTicketMessageInfo($ticket, $message): void
+    {
+        if (!$ticket || !$ticket->ticket_id || !$message || !$message->message_id)
+        {
+            return;
+        }
+
+        $messageDate = (int) $message->message_date;
+        if (!$messageDate)
+        {
+            $messageDate = (int) $ticket->start_date ?: \XF::$time;
+            $message->fastUpdate('message_date', $messageDate);
+        }
+
+        $messageUserId = (int) $message->user_id ?: (int) $ticket->user_id;
+        $messageUsername = (string) $message->username ?: (string) $ticket->username;
+
+        $updates = [
+            'first_message_date' => $messageDate,
+            'last_message_date' => $messageDate,
+            'last_message_user_id' => $messageUserId,
+            'last_message_username' => $messageUsername,
+            'starter_username' => $messageUsername
+        ];
+
+        if (!(int) $ticket->start_date)
+        {
+            $updates['start_date'] = $messageDate;
+        }
+
+        $ticket->fastUpdate($updates);
     }
 
     protected function repo(): \VersoBit\ResourceTickets\Repository\ResourceTicket

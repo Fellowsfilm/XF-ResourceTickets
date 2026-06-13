@@ -361,9 +361,22 @@ class ResourceTicket extends Repository
 
     public function plainBbCode(string $text): string
     {
+        $text = $this->textForDisplay($text);
         $text = preg_replace('/\[(\/?plain)\]/i', '&#91;$1&#93;', $text);
 
         return '[plain]' . $text . '[/plain]';
+    }
+
+    public function bbCodeText(string $text): string
+    {
+        $text = $this->textForDisplay($text);
+
+        return str_replace(['[', ']'], ['&#91;', '&#93;'], $text);
+    }
+
+    public function textForDisplay(string $text): string
+    {
+        return html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
     }
 
     public function userBbCode($user): string
@@ -373,7 +386,12 @@ class ResourceTicket extends Repository
             return '';
         }
 
-        return '[USER=' . (int) $user->user_id . ']@' . $this->plainBbCode((string) $user->username) . '[/USER]';
+        return '[USER=' . (int) $user->user_id . ']' . $this->bbCodeText((string) $user->username) . '[/USER]';
+    }
+
+    public function phraseText(string $phrase, array $params = []): string
+    {
+        return $this->textForDisplay((string) \XF::phrase($phrase, $params)->render('raw'));
     }
 
     public function resourceLink($resource): string
@@ -388,6 +406,17 @@ class ResourceTicket extends Repository
         }
     }
 
+    public function resourceBbCodeLink($resource): string
+    {
+        $link = $this->resourceLink($resource);
+        if (!$link)
+        {
+            return '';
+        }
+
+        return '[URL=' . $link . ']' . $this->bbCodeText((string) $resource->title) . '[/URL]';
+    }
+
     public function resourceUpdateLink($update): string
     {
         try
@@ -398,6 +427,17 @@ class ResourceTicket extends Repository
         {
             return $update->Resource ? $this->resourceLink($update->Resource) : '';
         }
+    }
+
+    public function resourceUpdateBbCodeLink($update): string
+    {
+        $link = $this->resourceUpdateLink($update);
+        if (!$link)
+        {
+            return '';
+        }
+
+        return '[URL=' . $link . ']' . $this->bbCodeText((string) $update->title) . '[/URL]';
     }
 
     protected function getEntityValue($entity, string $key, $default = null)

@@ -27,6 +27,9 @@ Resource: {resource_link}]]></phrase>
 Resource: {resource_link}
 Update: {update_link}]]></phrase>
   <phrase title="vb_resourcetickets_approved_resource_update_ticket_title" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Resource update approved: {update_title}]]></phrase>
+  <phrase title="vb_resourcetickets_cti_validation_heading" version_id="10000200" version_string="1.0.2" global_cache="1"><![CDATA[CTI Tool validation]]></phrase>
+  <phrase title="vb_resourcetickets_cti_validation_status" version_id="10000200" version_string="1.0.2" global_cache="1"><![CDATA[Status: {status}]]></phrase>
+  <phrase title="vb_resourcetickets_cti_validation_summary" version_id="10000200" version_string="1.0.2" global_cache="1"><![CDATA[Summary: {summary}]]></phrase>
   <phrase title="vb_resourcetickets_resource_update_approved_reply" version_id="10000170" version_string="1.0.1" global_cache="1"><![CDATA[Your update [B]{update_title}[/B] for [B]{resource_title}[/B] has been approved and is now available publicly for users to download. Thanks for sharing your work with the community.
 
 Resource: {resource_link}

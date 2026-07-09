@@ -41,6 +41,7 @@ class Manager extends AbstractService
 
             $ticket = $ticketCreateService->getTicket();
             $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
+            $this->createCtiValidationTicketMessage($ticket, $resource);
             $this->watchTicketForUser($ticket, $resource->User);
 
             if ($sendNotifications)
@@ -134,6 +135,7 @@ class Manager extends AbstractService
 
             $ticket = $ticketCreateService->getTicket();
             $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
+            $this->createCtiValidationTicketMessage($ticket, $resource);
             $this->watchTicketForUser($ticket, $resource->User);
 
             if ($sendNotifications)
@@ -179,6 +181,7 @@ class Manager extends AbstractService
             $ticketReplyService->getTicket()->status_id = (int) \XF::options()->nfTicketsDefaultStatus;
             $ticketReplyService->getTicket()->prefix_id = (int) \XF::options()->versobitResourceTicketsAwaitingApprovalPrefixId;
             $ticketReplyService->save();
+            $this->createCtiValidationTicketMessage($update->Resource->Ticket, $update->Resource, $update);
 
             if ($sendNotifications)
             {
@@ -227,6 +230,7 @@ class Manager extends AbstractService
 
             $ticket = $ticketCreateService->getTicket();
             $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
+            $this->createCtiValidationTicketMessage($ticket, $resource, $update);
             $this->watchTicketForUser($ticket, $resource->User);
 
             if ($sendNotifications)
@@ -330,6 +334,7 @@ class Manager extends AbstractService
 
             $ticket = $ticketCreateService->getTicket();
             $this->normalizeCreatedTicketMessageInfo($ticket, $ticketCreateService->getMessage());
+            $this->createCtiValidationTicketMessage($ticket, $update->Resource, $update);
             $this->watchTicketForUser($ticket, $update->Resource->User);
 
             if ($sendNotifications)
@@ -504,6 +509,42 @@ class Manager extends AbstractService
         }
 
         $ticket->fastUpdate($updates);
+    }
+
+    protected function createCtiValidationTicketMessage($ticket, $resource, $update = null): bool
+    {
+        $ctiValidationBbCode = $this->ctiValidationService()->getSubmissionBbCode($resource, $update);
+        if ($ctiValidationBbCode === '')
+        {
+            return false;
+        }
+
+        try
+        {
+            $ticketReplyService = $this->app->service('NF\Tickets:Ticket\Replier', $ticket);
+            $this->prepareAutomatedService($ticketReplyService);
+
+            if (is_callable([$ticketReplyService, 'setGuestUser']))
+            {
+                $ticketReplyService->setGuestUser('CTI File Validator', '');
+            }
+
+            $ticketReplyService->setMessage($ctiValidationBbCode, false);
+            $ticketReplyService->save();
+
+            return true;
+        }
+        catch (\Throwable $e)
+        {
+            \XF::logError('[VersoBit ResourceTickets] Failed to attach CTI validation details to ticket: ' . $e->getMessage(), false);
+
+            return false;
+        }
+    }
+
+    protected function ctiValidationService(): \VersoBit\ResourceTickets\Service\ResourceTicket\CtiValidation
+    {
+        return $this->app->service('VersoBit\ResourceTickets:ResourceTicket\CtiValidation');
     }
 
     protected function repo(): \VersoBit\ResourceTickets\Repository\ResourceTicket

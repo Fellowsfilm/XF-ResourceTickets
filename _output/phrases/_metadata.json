@@ -59,6 +59,24 @@
         "version_string": "1.0.1",
         "hash": "2bdf3373d60d26a4c6a71165ed3baf07"
     },
+    "vb_resourcetickets_cti_validation_heading.txt": {
+        "global_cache": true,
+        "version_id": 10000200,
+        "version_string": "1.0.2",
+        "hash": "3643136eb3b10952ffffe70229758a1e"
+    },
+    "vb_resourcetickets_cti_validation_status.txt": {
+        "global_cache": true,
+        "version_id": 10000200,
+        "version_string": "1.0.2",
+        "hash": "76590d5f9708692e3735891bdca40903"
+    },
+    "vb_resourcetickets_cti_validation_summary.txt": {
+        "global_cache": true,
+        "version_id": 10000200,
+        "version_string": "1.0.2",
+        "hash": "25a526923e3e90100596ea7e7626cb90"
+    },
     "vb_resourcetickets_merge_resource_explain.txt": {
         "global_cache": true,
         "version_id": 10000170,

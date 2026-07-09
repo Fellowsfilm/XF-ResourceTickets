@@ -7,24 +7,22 @@
 				</xf:button>
 			</xf:if>]]></find>
     <replace><![CDATA[			<xf:if is="$ticket.Resource">
-				<xf:button href="{{ link('resources', $ticket->Resource) }}" class="button--link" overlay="true">
+				<xf:button href="{{ link('resources', $ticket->Resource) }}" class="button--link">
 					{{ phrase('vb_resourcetickets_view_ticket_resource') }}
 				</xf:button>
 			</xf:if>
 $0]]></replace>
   </modification>
   <modification type="public" template="xfrm_resource_wrapper_macros" modification_key="versobit_resourcetickets_ticket_button" description="Adds a 'View Ticket' button to the resource view page" execution_order="10" enabled="1" action="str_replace">
-    <find><![CDATA[			<xf:if is="$resource.canUndelete() AND $resource.resource_state == 'deleted'">
-				<xf:button href="{{ link('resources/undelete', $resource) }}" class="button--link" overlay="true">
-					{{ phrase('undelete') }}
-				</xf:button>
-			</xf:if>]]></find>
-    <replace><![CDATA[			<xf:if is="($resource.canApproveUnapprove() OR $resource.canEdit()) AND $resource.Ticket">
-				<xf:button href="{{ link('tickets', $resource.Ticket) }}" class="button--link" overlay="true">
-					{{ phrase('vb_resourcetickets_view_resource_ticket') }}
-				</xf:button>
-			</xf:if>
-$0]]></replace>
+    <find><![CDATA[	<xf:if is="$resource.canReleaseUpdate()">
+		<xf:button href="{{ link('resources/post-update', $resource) }}">{{ phrase('xfrm_post_update') }}</xf:button>
+	</xf:if>]]></find>
+    <replace><![CDATA[$0
+	<xf:if is="$resource.Ticket AND $resource.Ticket.canView() AND ($resource.user_id == $xf.visitor.user_id OR $xf.visitor.canAccessTicketQueue())">
+		<xf:button href="{{ link('tickets', $resource.Ticket) }}">
+			{{ phrase('vb_resourcetickets_view_resource_ticket') }}
+		</xf:button>
+	</xf:if>]]></replace>
   </modification>
   <modification type="public" template="nf_tickets_inline_mod_ticket_merge" modification_key="versobit_resourcetickets_merge_resource_choice" description="Adds a resource association choice to ticket merge confirmation" execution_order="10" enabled="1" action="str_replace">
     <find><![CDATA[			</xf:selectrow>

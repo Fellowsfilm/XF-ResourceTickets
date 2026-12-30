@@ -8,7 +8,7 @@ Automatically creates/replies to tickets on new resource/resource update submiss
 Requirements
 ------------
 
-- PHP 8.1.0+
+- PHP 8.0.0+
 - XenForo 2.2.8 Patch 1+
 - XFRM 2.1.6+
 - NixFifty Tickets 2.0.7+

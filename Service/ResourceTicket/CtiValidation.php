@@ -27,12 +27,12 @@ class CtiValidation extends AbstractService
 
                 $bbCode = $this->formatValidation($validation);
 
-                return trim($bbCode);
+                return trim($bbCode, " \n\r\t\v\0");
             }
 
             $bbCode = $this->getFormattedBbCodeForSubmission($resource, $update);
 
-            return trim($bbCode);
+            return trim($bbCode, " \n\r\t\v\0");
         }
         catch (\Throwable $e)
         {
@@ -294,7 +294,7 @@ class CtiValidation extends AbstractService
 
         $value = $object->{$method}(...$args);
 
-        return is_string($value) ? trim($value) : '';
+        return is_string($value) ? trim($value, " \n\r\t\v\0") : '';
     }
 
     protected function callObjectMethod($object, string $method, array $args = [])

@@ -102,7 +102,7 @@ class Merge extends XFCP_Merge
     public function getFormOptions(AbstractCollection $entities, Request $request)
     {
         $options = parent::getFormOptions($entities, $request);
-        $choice = trim($request->filter('resource_ticket_merge_choice', 'str'));
+        $choice = trim($request->filter('resource_ticket_merge_choice', 'str'), " \n\r\t\v\0");
 
         $options['resource_ticket_merge_choice'] = $choice;
         $options['resource_ticket_merge_resource_id'] = $this->getResourceIdFromChoice($choice);

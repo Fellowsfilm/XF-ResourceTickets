@@ -9,7 +9,7 @@
     "src/addons/VersoBit/ResourceTickets/Option/TicketsAcceptedPrefixId.php": "057a688b46f3d2dab328e376a6edbe76dec73e774a0638d86e04f3ddfbd3b875",
     "src/addons/VersoBit/ResourceTickets/Option/TicketsAwaitingApprovalPrefixId.php": "35a65f29d8eb3bbd2a675cf837ebb111f141a9f67714ded29dd3fc354e0d9999",
     "src/addons/VersoBit/ResourceTickets/Option/TicketsCategoryId.php": "9a61226bb7b040bb9a4139923404175190489a8f3b53f90c9c63ea23d65a2375",
-    "src/addons/VersoBit/ResourceTickets/README.md": "813ed87091a813532a46e324179dede85faec566338c9c09684b7af369253b13",
+    "src/addons/VersoBit/ResourceTickets/README.md": "4ea46a03d0e72e9c99a2684a2e6f7a3d4fd33981b4625ab03c494bd59174bfc9",
     "src/addons/VersoBit/ResourceTickets/Repository/ResourceTicket.php": "79350d47189fb64d37fe9c5c471aee55f119b00f027b43bdfdb201ce0b5c5d76",
     "src/addons/VersoBit/ResourceTickets/Service/ResourceTicket/CtiValidation.php": "410d83d9ec4e1ffa6d624d5ac940c578e6b80e1257d0efa17eac51c330a9dca5",
     "src/addons/VersoBit/ResourceTickets/Service/ResourceTicket/Manager.php": "c4cbe361749db7f34065c7f334dd43b8a3d77841e380cd631ddc8d15b45a40a8",
@@ -47,5 +47,5 @@
     "src/addons/VersoBit/ResourceTickets/_data/templates.xml": "95d4b078b90e74e773cef6695ef94c742e74b8d62e6798738f11f0215a58faee",
     "src/addons/VersoBit/ResourceTickets/_data/widget_definitions.xml": "37e46965256430f24004c2e7f08ba08f9b0d1cbcc4d70e84b3f4e3ffb713e64b",
     "src/addons/VersoBit/ResourceTickets/_data/widget_positions.xml": "a29cee66134f6bc5d75ed9df1eef21096c24401915c5b5c774389c3d7bb2d5b3",
-    "src/addons/VersoBit/ResourceTickets/addon.json": "1bd30f90016369fa9248a3d6dced55bfa833850a8884520347eef95f5326d864"
+    "src/addons/VersoBit/ResourceTickets/addon.json": "128884c5fdbaafdcbae10c4b949643625e706e36b628044aef7ac707d7a1c700"
 }
